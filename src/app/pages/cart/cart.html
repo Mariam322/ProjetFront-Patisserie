@@ -1,0 +1,163 @@
+<div class="page-shell">
+
+  <div class="topbar">
+    <div class="steps">
+      <div class="step" [class.active]="currentStep === 1" [class.done]="currentStep > 1">
+        <span class="step-num">1</span>
+        <span>Panier</span>
+      </div>
+      <div class="step-div"></div>
+      <div class="step" [class.active]="currentStep === 2" [class.done]="currentStep > 2">
+        <span class="step-num">2</span>
+        <span>Livraison</span>
+      </div>
+      <div class="step-div"></div>
+      <div class="step" [class.active]="currentStep === 3">
+        <span class="step-num">3</span>
+        <span>Confirmation</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ÉTAPE 1 : PANIER ══ -->
+  <ng-container *ngIf="currentStep === 1">
+
+    <div class="empty-state" *ngIf="cartItems.length === 0">
+      <div class="empty-icon"></div>
+      <p class="empty-text">Votre panier est vide</p>
+      <a routerLink="/boutique" class="cta">Découvrir la boutique</a>
+    </div>
+
+    <div class="cart-layout" *ngIf="cartItems.length > 0">
+
+      <div class="cart-col">
+        <p class="page-label">Votre sélection</p>
+        <h1 class="page-title">Panier</h1>
+
+        <div class="cart-item" *ngFor="let item of cartItems">
+          <img [src]="item.image_url" [alt]="item.nom" class="item-img">
+          <div>
+            <p class="item-name">{{ item.nom }}</p>
+            <p class="item-unit">{{ item.prix | number:'1.2-2' }} TND / unité</p>
+          </div>
+          <div class="qty-ctrl">
+            <button class="qty-btn" (click)="decreaseQuantity(item)">−</button>
+            <span class="qty-val">{{ item.quantite }}</span>
+            <button class="qty-btn" (click)="increaseQuantity(item)">+</button>
+          </div>
+          <div class="item-price-col">
+            <span class="item-line-price">{{ (item.prix * item.quantite) | number:'1.2-2' }} TND</span>
+            <button class="remove-btn" (click)="removeItem(item.id)">Retirer</button>
+          </div>
+        </div>
+
+        <div class="cart-footer">
+          <div>
+            <p class="total-lbl">Total</p>
+            <p class="total-amt">{{ total | number:'1.2-2' }} TND</p>
+          </div>
+          <button class="cta" (click)="currentStep = 2">Passer à la livraison</button>
+        </div>
+      </div>
+
+      <div class="side-col">
+        <p class="section-hdg">Informations commande</p>
+        <div class="info-list">
+          <div class="info-item" *ngFor="let g of guarantees">
+            <div class="info-line"></div>
+            <div>
+              <p class="info-title">{{ g.title }}</p>
+              <p class="info-desc">{{ g.desc }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </ng-container>
+
+  <!-- ══ ÉTAPE 2 : LIVRAISON (VERSION AGRANDIE) ══ -->
+  <ng-container *ngIf="currentStep === 2">
+    <div class="checkout-layout">
+
+      <div>
+        <button class="back-btn" (click)="currentStep = 1">← Retour au panier</button>
+        <p class="page-label step-label">Étape 2 / 3</p>
+        <h1 class="page-title checkout-title">Finaliser</h1>
+
+        <p class="section-hdg form-section-title">Informations personnelles</p>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-lbl form-label">Nom complet *</label>
+            <input class="field-in form-input" [(ngModel)]="client.client_nom" placeholder="Votre nom" type="text">
+          </div>
+          <div class="field-group">
+            <label class="field-lbl form-label">Téléphone *</label>
+            <input class="field-in form-input" [(ngModel)]="client.client_telephone" placeholder="+216 XX XXX XXX" type="tel">
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-lbl form-label">Email</label>
+          <input class="field-in form-input" [(ngModel)]="client.client_email" placeholder="email@exemple.com" type="email">
+        </div>
+
+        <p class="section-hdg form-section-title">Adresse de livraison</p>
+        <div class="field-group">
+          <label class="field-lbl form-label">Adresse *</label>
+          <input class="field-in form-input" placeholder="Rue, numéro, appartement..." type="text">
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-lbl form-label">Ville *</label>
+            <input class="field-in form-input" placeholder="Tunis" type="text">
+          </div>
+          <div class="field-group">
+            <label class="field-lbl form-label">Gouvernorat *</label>
+            <input class="field-in form-input" placeholder="Tunis" type="text">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-lbl form-label">Code postal</label>
+            <input class="field-in form-input" placeholder="1000" type="text">
+          </div>
+          <div class="field-group">
+            <label class="field-lbl form-label">Note livreur</label>
+            <input class="field-in form-input" placeholder="Étage, digicode..." type="text">
+          </div>
+        </div>
+
+        <div class="checkout-footer">
+          <button class="cta full checkout-btn"
+            [disabled]="isLoading || cartItems.length === 0 || !client.client_nom || !client.client_telephone"
+            (click)="passerCommande()">
+            {{ isLoading ? 'Envoi en cours...' : 'Confirmer la commande' }}
+          </button>
+          <p class="pay-note checkout-note">Paiement à la livraison · Confirmation par téléphone</p>
+        </div>
+      </div>
+
+      <div>
+        <p class="section-hdg summary-title" style="margin-top: 96px">Récapitulatif</p>
+        <div class="order-sum summary-card">
+          <div class="sum-row summary-item" *ngFor="let item of cartItems">
+            <span class="sum-name summary-name">{{ item.nom }} ×{{ item.quantite }}</span>
+            <span class="sum-price summary-price">{{ (item.prix * item.quantite) | number:'1.2-2' }} TND</span>
+          </div>
+          <div class="sum-total summary-total">
+            <span class="sum-total-lbl summary-total-label">Total à payer</span>
+            <span class="sum-total-amt summary-total-amount">{{ total | number:'1.2-2' }} TND</span>
+          </div>
+        </div>
+        <div class="policy-list summary-policies">
+          <div class="policy-item summary-policy" *ngFor="let p of policies">
+            <div class="policy-dot"></div>
+            <span>{{ p }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </ng-container>
+
+</div>

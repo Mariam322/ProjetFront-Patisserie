@@ -1,0 +1,22 @@
+/* Tailwind CSS v4 */
+@use "tailwindcss";
+
+/* Configuration personnalisée (couleurs + polices) */
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', serif;
+
+  --color-primary: #8B5A2B;     /* Marron doré pâtisserie */
+  --color-accent: #D4A017;      /* Or */
+  --color-cream: #F5F0E8;
+}
+
+/* Styles globaux */
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+ background-color:white;
+}
+
+
+/* Angular Material */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';

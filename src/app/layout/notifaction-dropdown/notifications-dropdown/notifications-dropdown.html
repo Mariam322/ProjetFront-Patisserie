@@ -1,0 +1,104 @@
+<!-- notifications-dropdown.component.html -->
+<div class="relative inline-block">
+  <!-- BOUTON CLOCHE -->
+  <button (click)="toggleDropdown()" 
+          class="relative p-2 rounded-xl hover:bg-[#EFEBE3] transition-all duration-200 text-[#645649]">
+    <!-- Icône cloche -->
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" 
+            d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+    </svg>
+    
+    <!-- BADGE ROUGE (compteur) -->
+    <span *ngIf="unreadCount > 0" 
+          class="absolute -top-1 -right-1 min-w-[20px] h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center px-1 shadow-lg animate-pulse">
+      {{ unreadCount > 99 ? '99+' : unreadCount }}
+    </span>
+  </button>
+
+  <!-- BULLE DROPDOWN (s'affiche quand isOpen = true) -->
+  <div *ngIf="isOpen" 
+       class="absolute right-0 mt-3 w-96 bg-white rounded-2xl shadow-2xl border border-[#E2DBD0] z-[100] overflow-hidden"
+       (clickOutside)="closeDropdown()">
+    
+    <!-- FLÈCHE DE LA BULLE (optionnelle) -->
+    <div class="absolute -top-2 right-4 w-4 h-4 bg-white border-t border-l border-[#E2DBD0] rotate-45"></div>
+    
+    <!-- En-tête de la bulle -->
+    <div class="p-4 border-b border-[#E2DBD0] flex justify-between items-center bg-white relative z-10 rounded-t-2xl">
+      <div>
+        <h3 class="text-lg font-bold text-[#3A3029]">Notifications</h3>
+        <p class="text-xs text-[#9E907C] mt-0.5">Nouvelles commandes en temps réel</p>
+      </div>
+      <button *ngIf="unreadCount > 0" 
+              (click)="markAllAsRead()"
+              class="text-xs text-[#C9A87C] hover:text-[#8D7A66] transition font-medium">
+        Tout lire
+      </button>
+    </div>
+
+    <!-- CORPS DE LA BULLE (liste des notifications) -->
+    <div class="max-h-96 overflow-y-auto">
+      <!-- Message vide -->
+      <div *ngIf="notifications.length === 0" class="p-8 text-center">
+        <div class="w-16 h-16 mx-auto bg-[#F7F5F0] rounded-full flex items-center justify-center mb-3">
+          <svg class="w-8 h-8 text-[#B8AD9B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" 
+                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+          </svg>
+        </div>
+        <p class="text-[#9E907C] text-sm">Aucune notification</p>
+        <p class="text-[#B8AD9B] text-xs mt-1">Les nouvelles commandes apparaîtront ici</p>
+      </div>
+
+      <!-- Liste des notifications -->
+      <div *ngFor="let notif of notifications" 
+           (click)="onNotificationClick(notif)"
+           [class.bg-[#F7F5F0]]="!notif.estLue"
+           class="p-4 border-b border-[#E2DBD0] hover:bg-[#F7F5F0] transition cursor-pointer group">
+        
+        <div class="flex gap-3">
+          <!-- Icône -->
+          <div [class]="getIconClass(notif.type)" 
+               class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" 
+                    [attr.d]="getIconPath(notif.type)"/>
+            </svg>
+          </div>
+
+          <!-- Contenu -->
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-start gap-2 mb-1">
+              <h4 class="font-semibold text-[#3A3029] text-sm truncate">{{ notif.titre }}</h4>
+              <span class="text-[10px] text-[#9E907C] flex-shrink-0">
+                {{ getRelativeTime(notif.date) }}
+              </span>
+            </div>
+            <p class="text-[#645649] text-xs line-clamp-2">{{ notif.message }}</p>
+            
+            <!-- Bouton voir commande -->
+            <button *ngIf="notif.type === 'new_order' && notif.data?.commandeId"
+                    (click)="viewOrder(notif.data.commandeId, $event)"
+                    class="mt-2 text-[#C9A87C] hover:text-[#8D7A66] text-xs font-medium opacity-0 group-hover:opacity-100 transition">
+              Voir la commande →
+            </button>
+          </div>
+
+          <!-- Point non lu -->
+          <div *ngIf="!notif.estLue" class="flex-shrink-0">
+            <div class="w-2 h-2 bg-[#C9A87C] rounded-full animate-pulse"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pied de la bulle -->
+    <div class="p-3 border-t border-[#E2DBD0] bg-[#F7F5F0]">
+      <button (click)="goToAllNotifications()" 
+              class="w-full text-center text-sm text-[#645649] hover:text-[#C9A87C] transition font-medium">
+        Voir toutes les notifications
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,217 @@
+<!-- src/app/pages/home/home.html -->
+
+<!-- ══════════════════════════════════════════
+     HERO — Split Screen
+══════════════════════════════════════════ -->
+<section class="hero-wrap">
+  <div class="hero-left">
+    <div class="eyebrow-line">
+      <span class="eyebrow-text">Pâtisserie artisanale tunisienne</span>
+    </div>
+
+    <h1 class="hero-title">
+      La douceur<br />
+      d'un <em>héritage</em>,<br />
+      livrée chez vous.
+    </h1>
+
+    <p class="hero-sub">
+      Baklawa, makroudh, samsa, kaak warka — préparés chaque matin selon
+      les recettes de nos grand-mères, avec les meilleurs ingrédients de Tunisie.
+    </p>
+
+    <div class="hero-actions">
+      <a routerLink="/boutique" class="btn-primary">
+        Découvrir le catalogue
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+      <a class="btn-text">Notre histoire</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">8+</span>
+        <span class="stat-lbl">Années</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <span class="stat-num">60+</span>
+        <span class="stat-lbl">Créations</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <span class="stat-num">12K+</span>
+        <span class="stat-lbl">Clients</span>
+      </div>
+    </div>
+  
+  </div>
+
+  <div class="hero-right">
+    <img
+      src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=900&h=700&fit=crop"
+      alt="Pâtisseries tunisiennes"
+    />
+    <div class="badge-frais">
+      <span>Frais &amp; chaud</span>
+      <strong>en 24h</strong>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">« Comme chez grand-mère, mais livré chez toi. »</p>
+      <p class="quote-author">— Dar El Halwa</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     MARQUEE
+══════════════════════════════════════════ -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot"></span>Makroud au Miel</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Ghribia Sfaxienne</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Baklawa Pistaches</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Croissant Amandes</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Cornes de Gazelle</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Samsa au Sésame</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Brik Pistache</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CATÉGORIES DYNAMIQUES AVEC COMPOSANT
+══════════════════════════════════════════ -->
+<section id="categories" class="categories-section">
+  <div class="section-wrap">
+    <div class="section-header">
+      <span class="eyebrow">Savoir-faire d'exception</span>
+      <h2 class="section-title">L'art de la <em>pâtisserie</em><br />en quatre chapitres</h2>
+    </div>
+
+    <!-- ✅ GRILLE DYNAMIQUE AVEC LE COMPOSANT CATEGORY-CARD -->
+    <div class="categories-grid" *ngIf="!isLoading && categories.length > 0">
+      <app-category-card 
+        *ngFor="let category of categories"
+        [category]="category">
+      </app-category-card>
+    </div>
+
+    <!-- État de chargement -->
+    <div *ngIf="isLoading" class="loading-state">
+      <div class="loading-spinner"></div>
+      <p>Chargement des catégories...</p>
+    </div>
+
+    <!-- État vide -->
+    <div *ngIf="!isLoading && categories.length === 0" class="empty-state">
+      <p>Aucune catégorie disponible pour le moment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PRODUITS EN VEDETTE
+══════════════════════════════════════════ -->
+<section id="products" class="products-section">
+  <div class="section-wrap">
+    <div class="products-header">
+      <div>
+        <span class="eyebrow" style="text-align:left">Sélection du jour</span>
+        <h2 class="section-title" style="text-align:left">Nos coups de <em>cœur</em></h2>
+      </div>
+      <a routerLink="/boutique" class="view-all-link">Voir toute la boutique →</a>
+    </div>
+
+    <!-- Grille dynamique avec vos produits -->
+    <div class="products-grid" *ngIf="!isLoading && featuredProducts.length > 0">
+      <app-product-card
+        *ngFor="let product of featuredProducts"
+        [product]="product"
+        (click)="addToCart(product, $event)">
+      </app-product-card>
+    </div>
+
+    <!-- État de chargement -->
+    <div *ngIf="isLoading" class="loading-state">
+      <div class="loading-spinner"></div>
+      <p>Chargement de nos délices...</p>
+    </div>
+
+    <!-- État vide -->
+    <div *ngIf="!isLoading && featuredProducts.length === 0" class="empty-state">
+      <p>Aucune pâtisserie disponible pour le moment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     NOTRE HISTOIRE
+══════════════════════════════════════════ -->
+<section id="notre-histoire" class="story-section">
+  <div class="story-inner">
+    <div class="story-visual">
+      <div class="story-img-wrap">
+        <img src="/assets/8e70ff07-c903-4bfb-adc9-eebb7a7a9a26.png" alt="Pâtisserie Gharbi" />
+      </div>
+      <div class="story-badge">
+        <strong>2016</strong>
+        <span>Fondée à<br />Sfax</span>
+      </div>
+    </div>
+
+    <div class="story-content">
+      <span class="eyebrow">Tradition & Transmission</span>
+      <h2 class="section-title">Notre <em>Histoire</em></h2>
+
+      <p class="story-text">
+        Depuis 2016, Pâtisserie Gharbi sublime les saveurs tunisiennes avec passion.
+        Chaque pâtisserie est préparée à la main avec des ingrédients frais et de qualité,
+        dans un esprit d'authenticité et de générosité. Nous perpétuons un savoir-faire
+        artisanal unique au cœur de Sfax.
+      </p>
+
+      <div class="highlights">
+        <div class="highlight-item">
+          <div class="h-icon">
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+          </div>
+          <div class="h-text">
+            <strong>Recettes familiales authentiques</strong>
+            <span>Transmises de génération en génération</span>
+          </div>
+        </div>
+
+        <div class="highlight-item">
+          <div class="h-icon">
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div class="h-text">
+            <strong>Ingrédients locaux de qualité</strong>
+            <span>Sélectionnés chaque matin avec soin</span>
+          </div>
+        </div>
+
+        <div class="highlight-item">
+          <div class="h-icon">
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div class="h-text">
+            <strong>Fraîcheur garantie</strong>
+            <span>Préparées quotidiennement à l'aube</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

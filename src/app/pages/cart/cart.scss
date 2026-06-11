@@ -1,0 +1,290 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+$bg:       #F8F5F0;
+$bg-side:  #F0EBE3;
+$text:     #0f0c0a;
+$muted:    #51463b;
+$light:    #a35d39;
+$border:   #D6CEC3;
+$border-lt:#E5DED5;
+$dim:      #C8BFB3;
+$brown:    #554b41;
+$brown-dk: #3d3732;
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.page-shell {
+  min-height: 100vh;
+  background-color: white;
+  color: $text;
+  font-family: 'DM Sans', sans-serif;
+}
+
+// ── Top bar
+.topbar {
+  padding: 20px 40px;
+  border-bottom: 1px solid $border;
+  background: $bg;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.steps { display: flex; align-items: center; }
+
+.step {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  color: $light; font-weight: 400; transition: color .3s;
+  &.active { color: $text; }
+  &.done   { color: $brown; }
+}
+
+.step-num {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 1px solid currentColor;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; flex-shrink: 0;
+  .step.active & { background: $text;  color: $bg;   border-color: $text; }
+  .step.done &   { background: $brown; color: $bg;   border-color: $brown; }
+}
+
+.step-div { width: 28px; height: 1px; background: $border; margin: 0 8px; }
+
+// ── Titres
+.page-label {
+  font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+  color: $light; font-weight: 400; margin-bottom: 6px;
+}
+
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px; font-weight: 400; font-style: italic;
+  color: $text; line-height: 1.1; margin-bottom: 40px;
+}
+
+.section-hdg {
+  font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+  color: $light; margin-bottom: 18px; margin-top: 32px; font-weight: 400;
+  &:first-of-type { margin-top: 0; }
+}
+
+// ── Layout panier
+.cart-layout { display: flex; min-height: calc(100vh - 65px); }
+.cart-col { flex: 0 0 60%; padding: 48px 44px; background-color: white; }
+.side-col  { flex: 1; padding: 48px 36px; background: $bg-side; border-left: 1px solid $border; }
+
+// ── Article
+.cart-item {
+  display: grid;
+  grid-template-columns: 72px 1fr auto auto;
+  gap: 0 18px; align-items: center;
+  padding: 22px 0; border-bottom: 1px solid $border;
+  &:first-of-type { border-top: 1px solid $border; }
+}
+
+.item-img   { width: 72px; height: 86px; object-fit: cover; border-radius: 3px; background: $border-lt; }
+.item-name  { font-family: 'Playfair Display', serif; font-size: 16px; color: $text; margin-bottom: 5px; }
+.item-unit  { font-size: 12px; color: $muted; font-weight: 300; }
+
+.qty-ctrl { display: flex; align-items: center; border: 1px solid $dim; }
+.qty-btn  {
+  width: 30px; height: 30px; background: none; border: none;
+  color: $brown-dk; font-size: 16px; cursor: pointer; font-family: 'DM Sans';
+  display: flex; align-items: center; justify-content: center; transition: background .2s;
+  &:hover { background: $border-lt; }
+}
+.qty-val {
+  width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 500; color: $text;
+  border-left: 1px solid $dim; border-right: 1px solid $dim;
+}
+
+.item-price-col   { text-align: right; }
+.item-line-price  { display: block; font-family: 'Playfair Display', serif; font-size: 17px; color: $text; margin-bottom: 6px; }
+.remove-btn {
+  background: none; border: none; font-size: 11px; letter-spacing: .07em;
+  text-transform: uppercase; color: $dim; cursor: pointer;
+  font-family: 'DM Sans'; font-weight: 300; transition: color .2s;
+  &:hover { color: $brown-dk; }
+}
+
+// ── Footer panier
+.cart-footer { margin-top: 44px; display: flex; align-items: center; justify-content: space-between; }
+.total-lbl { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: $light; margin-bottom: 4px; }
+.total-amt { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 400; color: $text; }
+
+// ── Bouton
+.cta {
+  background: $text; color: $bg; border: none;
+  padding: 14px 34px; font-family: 'DM Sans', sans-serif;
+  font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  cursor: pointer; transition: background .2s; font-weight: 500;
+  text-decoration: none; display: inline-block;
+  &:hover    { background: $brown-dk; }
+  &:disabled { background: $dim; cursor: not-allowed; }
+  &.full     { width: 100%; text-align: center; padding: 16px; }
+}
+
+// ── Infos latérales
+.info-list  { display: flex; flex-direction: column; gap: 18px; }
+.info-item  { display: flex; gap: 14px; align-items: flex-start; }
+.info-line  { width: 1px; height: 34px; background: $dim; flex-shrink: 0; margin-top: 2px; }
+.info-title { font-size: 13px; color: $text; margin-bottom: 3px; font-weight: 500; }
+.info-desc  { font-size: 12px; color: $muted; font-weight: 300; }
+
+// ── Empty state
+.empty-state {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; min-height: calc(100vh - 65px); text-align: center;
+}
+.empty-icon {
+  width: 38px; height: 50px; border: 1px solid $border; margin: 0 auto 28px; position: relative;
+  &::before {
+    content: ''; position: absolute; top: -10px; left: 10px;
+    width: 16px; height: 12px; border: 1px solid $border; border-bottom: none;
+  }
+}
+.empty-text {
+  font-family: 'Playfair Display', serif; font-size: 22px;
+  font-style: italic; color: $muted; font-weight: 400; margin-bottom: 24px;
+}
+
+// ── Checkout layout
+.checkout-layout {
+  max-width: 920px; margin: 0 auto; padding: 48px 44px;
+  display: grid; grid-template-columns: 1fr 320px; gap: 64px;
+}
+
+.back-btn {
+  background: none; border: none; font-size: 11px; letter-spacing: .1em;
+  text-transform: uppercase; color: $muted; cursor: pointer;
+  font-family: 'DM Sans'; font-weight: 300; margin-bottom: 30px;
+  transition: color .2s; display: inline-flex; align-items: center; gap: 6px;
+  &:hover { color: $text; }
+}
+
+// ── Champs
+.field-group { margin-bottom: 22px; }
+.field-row   { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+
+.field-lbl {
+  display: block; font-size: 10px; letter-spacing: .12em;
+  text-transform: uppercase; color: $muted; margin-bottom: 8px; font-weight: 400;
+}
+
+.field-in {
+  width: 100%; padding: 12px 0; background: transparent;
+  border: none; border-bottom: 1px solid $dim;
+  font-family: 'DM Sans', sans-serif; font-size: 14px; color: $text;
+  outline: none; transition: border-color .2s; font-weight: 300;
+  &::placeholder { color: $dim; }
+  &:focus { border-bottom-color: $text; }
+}
+
+// ── Récapitulatif
+.order-sum { background: $bg-side; border: 1px solid $border; padding: 20px; margin-bottom: 20px; }
+
+.sum-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 8px 0; border-bottom: 1px solid $border-lt; font-size: 13px;
+  &:last-child { border-bottom: none; }
+}
+.sum-name  { color: $brown; font-weight: 300; }
+.sum-price { font-family: 'Playfair Display', serif; font-size: 15px; color: $text; }
+
+.sum-total {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding-top: 16px; margin-top: 8px;
+}
+
+.sum-total-lbl { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: $muted; }
+.sum-total-amt { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; color: $text; }
+
+.policy-list { display: flex; flex-direction: column; gap: 9px; }
+.policy-item { display: flex; gap: 10px; align-items: center; font-size: 11px; color: $muted; font-weight: 300; }
+.policy-dot  { width: 3px; height: 3px; background: $dim; border-radius: 50%; flex-shrink: 0; }
+
+.checkout-footer { margin-top: 32px; }
+.pay-note { text-align: center; font-size: 11px; color: $light; letter-spacing: .05em; margin-top: 14px; }
+// cart.scss - à ajouter à la fin du fichier
+
+// ═══════════════════════════════════════
+// ÉTAPE 2 - TYPOGRAPHIE LÉGÈREMENT AGRANDIE
+// ═══════════════════════════════════════
+
+.checkout-layout {
+  
+  // Labels des champs
+  .field-lbl {
+    font-size: 0.9rem;   // au lieu de 0.75-0.8rem
+    font-weight: 500;
+  }
+  
+  // Champs de saisie
+  .field-in {
+    font-size: 0.95rem;  // au lieu de 0.85rem
+    padding: 0.7rem 0.9rem;
+  }
+  
+  // Titre "Finaliser"
+  .page-title {
+    font-size: 2rem;     // au lieu de 1.5-1.8rem
+    font-weight: 600;
+  }
+  
+  // Titres de sections (Informations personnelles, etc.)
+  .section-hdg {
+    font-size: 1.15rem;  // au lieu de 1rem
+    font-weight: 600;
+  }
+  
+  // Bouton confirmer
+  .cta.full {
+    font-size: 1rem;
+    padding: 0.9rem;
+  }
+  
+  // Note paiement
+  .pay-note {
+    font-size: 0.85rem;
+  }
+  
+  // Récapitulatif - lignes produits
+  .sum-row {
+    font-size: 0.95rem;
+    
+    .sum-name {
+      font-size: 0.95rem;
+    }
+    
+    .sum-price {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+  }
+  
+  // Total
+  .sum-total {
+    .sum-total-lbl {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    
+    .sum-total-amt {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+  }
+  
+  // Politiques
+  .policy-item {
+    font-size: 0.85rem;
+  }
+}
+
+// Bouton retour
+.back-btn {
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}

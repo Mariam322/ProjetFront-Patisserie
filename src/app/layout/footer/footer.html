@@ -1,0 +1,69 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+
+    <!-- Col 1 : Brand -->
+    <div class="footer-brand">
+      <div class="footer-logo">Pâtisserie <em>Gharbi</em></div>
+      <p class="footer-desc">
+        Pâtisseries artisanales savoureuses, préparées avec des ingrédients frais et de qualité.
+        Un choix varié de douceurs pour tous les goûts, idéal pour vos moments gourmands.
+      </p>
+    </div>
+
+    <!-- Col 2 : Navigation -->
+    <div class="footer-col">
+      <h4 class="footer-heading">Navigation</h4>
+      <ul class="footer-links">
+        <li><a routerLink="/">Accueil</a></li>
+        <li><a routerLink="/boutique">Boutique</a></li>
+        <li><a (click)="navigateToCategories()" class="cursor-pointer">Catégories</a></li>
+        <li><a (click)="navigateToNotreHistoire()" class="cursor-pointer">Notre Histoire</a></li>
+      </ul>
+    </div>
+
+    <!-- Col 3 : Contact -->
+    <div class="footer-col">
+      <h4 class="footer-heading">Contact</h4>
+      <ul class="footer-contact">
+        <li>
+          <span class="contact-icon">📍</span>
+          <span>Rue de kaid mhamed,<br>Sfax, Tunisie</span>
+        </li>
+        <li>
+          <span class="contact-icon">📞</span>
+          <span>+216 20 000 000</span>
+        </li>
+        <li>
+          <span class="contact-icon">✉️</span>
+          <span>contact&#64;gharbi.fr</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Col 4 : Horaires -->
+    <div class="footer-col">
+      <h4 class="footer-heading">Horaires</h4>
+      <div class="footer-hours">
+        <div class="hours-row">
+          <span class="hours-day">Mar – Sam</span>
+          <span class="hours-time">7h00 – 19h00</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Dimanche</span>
+          <span class="hours-time">8h00 – 14h00</span>
+        </div>
+        <div class="hours-row closed">
+          <span class="hours-day">Lundi</span>
+          <span class="hours-time">Fermé</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <p>© 2026 Pâtisserie Gharbi. Tous droits réservés.</p>
+    <p class="footer-bottom-right">Fait avec ❤ à Sfax</p>
+  </div>
+</footer>

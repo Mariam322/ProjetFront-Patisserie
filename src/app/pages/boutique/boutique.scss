@@ -1,0 +1,415 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+
+// ── Tokens ─────────────────────────────────────────────────────────────────
+$ink:       #1A1410;
+$ink-soft:  #4A3F35;
+$dust:      #8B7D72;
+$warm:      #FDFAF6;
+$parch:     #F5EFE6;
+$line:      #E8DED2;
+$gold:      #A0703A;
+$gold-dark: #7A5833;
+
+// ════════════════════════════════════════════════════════════════════════════
+// PAGE
+// ════════════════════════════════════════════════════════════════════════════
+.shop-page {
+  background: $parch;
+  min-height: 100vh;
+  padding: 0 28px 60px;
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// HERO
+// ════════════════════════════════════════════════════════════════════════════
+.shop-hero {
+  max-width: 1050px;
+  margin: 0 auto;
+  margin-top: 50px;
+  padding: 44px 0 30px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 0 20px;
+  }
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.hero-eyebrow-line {
+  width: 32px;
+  height: 1px;
+  background: $gold;
+}
+
+.hero-eyebrow-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: $gold;
+}
+
+.shop-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  font-weight: 300;
+  color: $ink;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+
+  em {
+    font-style: italic;
+    color: $gold;
+  }
+}
+
+.shop-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  color: $dust;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.btn-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: $dust;
+  background: transparent;
+  border: 1px solid rgba($dust, 0.3);
+  border-radius: 100px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease;
+  white-space: nowrap;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:hover {
+    border-color: $gold;
+    color: $gold;
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// FILTERS PANEL
+// ════════════════════════════════════════════════════════════════════════════
+.filters-panel {
+  max-width: 1050px;
+  margin: 0 auto 22px;
+  background: #fff;
+  border: 1px solid $line;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+// ── Top row : search + selects ──────────────────────────────────────────────
+.filters-top {
+  display: grid;
+  grid-template-columns: 1fr 190px 190px;
+  border-bottom: 1px solid $line;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.filter-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-right: 1px solid $line;
+
+  &:last-child { border-right: none; }
+
+  svg {
+    width: 15px;
+    height: 15px;
+    stroke: $dust;
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  input, select {
+    border: none;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: $ink;
+    background: transparent;
+    width: 100%;
+    cursor: pointer;
+
+    &::placeholder { color: rgba($dust, 0.6); }
+  }
+}
+
+// ── Bottom row : pill groups ────────────────────────────────────────────────
+.filters-bottom {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid $line;
+  flex-wrap: wrap;
+}
+
+.filter-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-right: 1px solid $line;
+  flex-wrap: wrap;
+
+  &:last-child { border-right: none; }
+}
+
+.filter-lbl {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $dust;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+// ── Pill ──────────────────────────────────────────────────────────────────
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 3px;
+  border: 1px solid $line;
+  background: $warm;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: $dust;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+
+  svg {
+    width: 12px;
+    height: 12px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:hover {
+    border-color: $gold;
+    color: $gold;
+  }
+
+  &--active {
+    background: $gold;
+    border-color: $gold;
+    color: #fff;
+
+    &:hover {
+      background: $gold-dark;
+      border-color: $gold-dark;
+    }
+  }
+}
+
+// ── Footer : résultats ────────────────────────────────────────────────────
+.filters-foot {
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.results-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: $gold;
+  flex-shrink: 0;
+}
+
+.results-txt {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  color: $dust;
+
+  strong { color: $gold; font-weight: 600; }
+}
+
+.results-rule {
+  flex: 1;
+  height: 1px;
+  background: $line;
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// PRODUCT GRID
+// ════════════════════════════════════════════════════════════════════════════
+.products-grid {
+  max-width: 1050px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+
+  @media (max-width: 1024px) { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 768px)  { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 480px)  { grid-template-columns: 1fr; }
+}
+
+.products-grid app-product-card {
+  animation: fadeUp 0.5s ease both;
+
+  @for $i from 1 through 20 {
+    &:nth-child(#{$i}) { animation-delay: #{$i * 0.04}s; }
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// EMPTY STATE
+// ════════════════════════════════════════════════════════════════════════════
+.empty-state {
+  max-width: 440px;
+  margin: 5rem auto;
+  text-align: center;
+  padding: 3rem 2rem;
+  background: #fff;
+  border: 1px solid $line;
+  border-radius: 6px;
+  animation: fadeUp 0.5s ease;
+}
+
+.empty-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.25rem;
+  background: $parch;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 30px;
+    height: 30px;
+    stroke: $dust;
+    fill: none;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.empty-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: $ink;
+  margin-bottom: 0.4rem;
+}
+
+.empty-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: $dust;
+  line-height: 1.6;
+  margin-bottom: 1.75rem;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: $ink;
+  color: $warm;
+  padding: 9px 22px;
+  border-radius: 100px;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.25s ease;
+
+  &:hover { background: $gold-dark; }
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// LOADING
+// ════════════════════════════════════════════════════════════════════════════
+.loading-state {
+  max-width: 1050px;
+  margin: 4rem auto;
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 1rem;
+  border: 2px solid $line;
+  border-top-color: $gold;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-state p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: $dust;
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// RESPONSIVE
+// ════════════════════════════════════════════════════════════════════════════
+@media (max-width: 960px)  { .shop-page { padding: 0 16px 40px; } }
+@media (max-width: 600px)  { .shop-page { padding: 0 12px 28px; } }

@@ -1,0 +1,373 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+// ── Palette ──────────────────────────────────────────────────────────────────
+$ink:        #1A1410;
+$ink-soft:   #4A3F35;
+$dust:       #8B7D72;
+$warm-white: #FDFAF6;
+$parchment:  #F5EFE6;
+$line:       #E8DED2;
+$gold:       #A0703A;
+$gold-light: #C49458;
+$gold-pale:  #F2E8D9;
+$success:    #5A8A6A;
+
+// ── Reset host ───────────────────────────────────────────────────────────────
+:host {
+  display: block;
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// CARD SHELL
+// ════════════════════════════════════════════════════════════════════════════
+.product-card {
+  position: relative;
+  background: $warm-white;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid $line;
+  cursor: pointer;
+  transition: box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              transform  0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 2px 4px rgba($ink, 0.04),
+      0 8px 24px rgba($ink, 0.08),
+      0 24px 48px rgba($ink, 0.06);
+
+    .card-img    { transform: scale(1.06); }
+    .card-overlay { opacity: 1; }
+    .card-shine   { opacity: 1; transform: translateX(100%); }
+  }
+
+  &.out-of-stock {
+    .card-img  { filter: grayscale(60%) brightness(0.92); }
+    .card-name { color: $dust; }
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// IMAGE ZONE
+// ════════════════════════════════════════════════════════════════════════════
+.card-img-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: $parchment;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+// Shine sweep on hover
+.card-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 60%
+  );
+  opacity: 0;
+  transform: translateX(-100%);
+  transition: opacity 0s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 3;
+}
+
+// ── Overlay ───────────────────────────────────────────────────────────────────
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba($ink, 0.52) 0%,
+    rgba($ink, 0.12) 55%,
+    transparent 100%
+  );
+  display: flex;
+  align-items: flex-end;
+  padding: 1.1rem;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 2;
+}
+
+.overlay-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.2rem;
+  background: $warm-white;
+  color: $ink;
+  border: none;
+  border-radius: 3px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.22s ease, color 0.22s ease;
+
+  // Cart icon — inline SVG via CSS mask trick not needed here; passed from template
+  .btn-icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:hover:not(:disabled) {
+    background: $gold;
+    color: #fff;
+  }
+
+  &:disabled {
+    background: rgba($warm-white, 0.65);
+    color: $dust;
+    cursor: not-allowed;
+    letter-spacing: 0.04em;
+  }
+}
+
+// ── Badges ────────────────────────────────────────────────────────────────────
+.badge {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  z-index: 4;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.6rem;
+  border-radius: 2px;
+  backdrop-filter: blur(4px);
+}
+
+.badge-low {
+  background: rgba($gold-pale, 0.9);
+  color: $gold;
+  border: 1px solid rgba($gold, 0.25);
+}
+
+.badge-out {
+  background: rgba(#F5F5F5, 0.9);
+  color: $dust;
+  border: 1px solid rgba($dust, 0.2);
+}
+
+.badge-wholesale {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 4;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.6rem;
+  border-radius: 2px;
+  background: rgba($gold, 0.9);
+  color: #fff;
+  backdrop-filter: blur(4px);
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// BODY
+// ════════════════════════════════════════════════════════════════════════════
+.card-body {
+  padding: 1.15rem 1.2rem 1.25rem;
+}
+
+.card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.13rem;
+  font-weight: 600;
+  color: $ink;
+  line-height: 1.25;
+  margin: 0 0 0.35rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.01em;
+}
+
+.card-desc {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 300;
+  color: $dust;
+  line-height: 1.6;
+  margin: 0 0 0.85rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// ── Unit badge ────────────────────────────────────────────────────────────────
+.card-unit {
+  margin: 0 0 0.85rem;
+
+  .unit-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: $parchment;
+    border: 1px solid $line;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.66rem;
+    font-weight: 500;
+    color: $ink-soft;
+    letter-spacing: 0.04em;
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// FOOTER
+// ════════════════════════════════════════════════════════════════════════════
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.85rem;
+  border-top: 1px solid $line;
+}
+
+// ── Price ─────────────────────────────────────────────────────────────────────
+.card-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.price-amount {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: $gold;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.price-currency {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 500;
+  color: $dust;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  align-self: flex-end;
+  padding-bottom: 0.1rem;
+}
+
+.price-unit {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 400;
+  color: $dust;
+  letter-spacing: 0.03em;
+  align-self: flex-end;
+  padding-bottom: 0.1rem;
+}
+
+.original-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.2rem;
+
+  .original-amount {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 400;
+    color: $dust;
+    text-decoration: line-through;
+    opacity: 0.7;
+  }
+}
+
+// ── Stock ─────────────────────────────────────────────────────────────────────
+.stock-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.stock-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: $success;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba($success, 0.2);
+}
+
+.stock-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 400;
+  color: $dust;
+  letter-spacing: 0.03em;
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// WHOLESALE INFO
+// ════════════════════════════════════════════════════════════════════════════
+.wholesale-info {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed $line;
+
+  small {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 400;
+    color: $gold-light;
+    letter-spacing: 0.03em;
+  }
+}
+
+// ── Vente type bar ────────────────────────────────────────────────────────────
+.vente-type-bar {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid $line;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+
+  .vente-type-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: $ink-soft;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .vente-type-pills {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+}

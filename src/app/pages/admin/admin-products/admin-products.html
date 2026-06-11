@@ -1,0 +1,208 @@
+<div class="p-4 md:p-8 bg-[#F7F5F0] min-h-screen text-[#3A3029]">
+  <!-- Header responsive -->
+  <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 md:mb-10">
+    <div>
+      <h1 class="text-3xl md:text-4xl font-bold text-[#3A3029]">Gestion des Produits</h1>
+      <p class="text-[#9E907C] text-sm md:text-base mt-1">Gérez votre catalogue de pâtisseries</p>
+    </div>
+    <button (click)="openCreateModal()"
+            class="bg-gradient-to-r from-[#8D7A66] to-[#645649] hover:from-[#645649] hover:to-[#4D4138] text-white px-6 md:px-8 py-3 md:py-4 rounded-2xl font-semibold flex items-center gap-2 md:gap-3 transition-all duration-300 shadow-md hover:shadow-lg text-sm md:text-base w-full sm:w-auto justify-center">
+      <span class="text-xl">+</span> Ajouter un produit
+    </button>
+  </div>
+
+  <!-- Tableau responsive -->
+  <div class="bg-white rounded-3xl shadow-md border border-[#E2DBD0] overflow-hidden">
+    <!-- Version desktop - tableau -->
+    <div class="hidden md:block overflow-x-auto">
+      <table class="w-full min-w-[800px]">
+        <thead class="bg-[#EFEBE3]">
+          <tr>
+            <th class="px-6 py-5 text-left text-sm font-semibold text-[#645649]">Image</th>
+            <th class="px-6 py-5 text-left text-sm font-semibold text-[#645649]">Nom</th>
+            <th class="px-6 py-5 text-left text-sm font-semibold text-[#645649]">Catégorie</th>
+            <th class="px-6 py-5 text-right text-sm font-semibold text-[#645649]">Prix (TND)</th>
+            <th class="px-6 py-5 text-center text-sm font-semibold text-[#645649]">Stock</th>
+            <th class="px-6 py-5 text-center text-sm font-semibold text-[#645649]">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#E2DBD0]">
+          <tr *ngFor="let product of products" class="hover:bg-[#F7F5F0] transition-all duration-200">
+            <td class="px-6 py-4">
+              <img [src]="product.image_url" 
+                   [alt]="product.nom"
+                   class="w-14 h-14 object-cover rounded-xl border border-[#CFC6B8]"
+                   onerror="this.src='https://via.placeholder.com/80?text=Image'">
+             </td>
+            <td class="px-6 py-4 font-medium text-[#3A3029]">{{ product.nom }}</td>
+            <td class="px-6 py-4 text-[#7F6F5E]">{{ getCategoryName(product.categorie_id) }}</td>
+            <td class="px-6 py-4 text-right font-semibold text-[#8D7A66]">{{ product.prix | number:'1.2-2' }}</td>
+            <td class="px-6 py-4 text-center">
+              <span [class]="product.stock < 10 ? 'text-[#8D7A66] font-bold' : 'text-[#9E907C]'">
+                {{ product.stock }}
+              </span>
+            </td>
+            <td class="px-6 py-4">
+              <div class="flex justify-center gap-2">
+                <button (click)="editProduct(product)"
+                        class="px-4 py-2 bg-[#EFEBE3] hover:bg-[#E2DBD0] text-[#645649] rounded-xl transition-all duration-200 text-sm font-medium">
+                  Modifier
+                </button>
+                <button (click)="deleteProduct(product.id)"
+                        class="px-4 py-2 bg-[#EFEBE3] hover:bg-[#E2DBD0] text-[#8D7A66] rounded-xl transition-all duration-200 text-sm font-medium">
+                  Supprimer
+                </button>
+              </div>
+             </td>
+           </tr>
+        </tbody>
+       </table>
+    </div>
+
+    <!-- Version mobile - cartes -->
+    <div class="md:hidden divide-y divide-[#E2DBD0]">
+      <div *ngFor="let product of products" class="p-4 hover:bg-[#F7F5F0] transition-all duration-200">
+        <div class="flex gap-4">
+          <img [src]="product.image_url" 
+               [alt]="product.nom"
+               class="w-20 h-20 object-cover rounded-xl border border-[#CFC6B8]"
+               onerror="this.src='https://via.placeholder.com/80?text=Image'">
+          <div class="flex-1">
+            <h3 class="font-semibold text-[#3A3029] text-lg">{{ product.nom }}</h3>
+            <p class="text-[#7F6F5E] text-sm">{{ getCategoryName(product.categorie_id) }}</p>
+            <div class="flex justify-between items-center mt-2">
+              <span class="font-bold text-[#8D7A66] text-xl">{{ product.prix | number:'1.2-2' }} TND</span>
+              <span [class]="product.stock < 10 ? 'text-[#8D7A66] font-bold' : 'text-[#9E907C]'">
+                Stock: {{ product.stock }}
+              </span>
+            </div>
+            <div class="flex gap-2 mt-3">
+              <button (click)="editProduct(product)"
+                      class="flex-1 px-4 py-2 bg-[#EFEBE3] hover:bg-[#E2DBD0] text-[#645649] rounded-xl transition-all duration-200 text-sm font-medium">
+                Modifier
+              </button>
+              <button (click)="deleteProduct(product.id)"
+                      class="flex-1 px-4 py-2 bg-[#EFEBE3] hover:bg-[#E2DBD0] text-[#8D7A66] rounded-xl transition-all duration-200 text-sm font-medium">
+                Supprimer
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal responsive -->
+<div *ngIf="isModalOpen" class="fixed inset-0 bg-[#3A3029]/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+  <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-[#E2DBD0] shadow-2xl">
+    <!-- Header -->
+    <div class="sticky top-0 z-10 px-4 md:px-8 py-4 md:py-6 border-b border-[#E2DBD0] flex justify-between items-center bg-gradient-to-r from-[#F7F5F0] to-white">
+      <div>
+        <h2 class="text-xl md:text-2xl font-bold text-[#3A3029]">
+          {{ selectedProduct ? 'Modifier le produit' : 'Nouveau produit' }}
+        </h2>
+        <p class="text-xs md:text-sm text-[#9E907C] mt-1 hidden sm:block">
+          {{ selectedProduct ? 'Modifiez les informations du produit' : 'Remplissez les informations pour ajouter un nouveau produit' }}
+        </p>
+      </div>
+      <button (click)="closeModal()" class="text-3xl leading-none text-[#B8AD9B] hover:text-[#8D7A66] transition w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#EFEBE3]">&times;</button>
+    </div>
+
+    <div class="p-4 md:p-8 space-y-4 md:space-y-6">
+      <!-- Upload Image -->
+      <div>
+        <label class="block text-sm font-semibold mb-2 md:mb-3 text-[#645649]">Image du produit</label>
+        <div class="flex flex-col sm:flex-row items-center gap-4">
+          <!-- Preview image -->
+          <div *ngIf="imagePreview || formData.image_url" 
+               class="w-32 h-32 rounded-2xl overflow-hidden bg-[#F7F5F0] border-2 border-[#E2DBD0] shadow-sm flex-shrink-0">
+            <img [src]="imagePreview || formData.image_url" class="w-full h-full object-cover">
+          </div>
+          <div *ngIf="!imagePreview && !formData.image_url" 
+               class="w-32 h-32 rounded-2xl bg-[#F7F5F0] border-2 border-dashed border-[#CFC6B8] flex items-center justify-center flex-shrink-0">
+            <svg class="w-8 h-8 text-[#CFC6B8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+          </div>
+
+          <!-- Bouton upload -->
+          <label class="cursor-pointer bg-gradient-to-r from-[#F7F5F0] to-[#EFEBE3] hover:from-[#EFEBE3] hover:to-[#E2DBD0] border border-[#E2DBD0] text-[#645649] px-6 py-3 rounded-2xl transition-all duration-200 flex-1 text-center font-medium shadow-sm w-full sm:w-auto">
+            <span class="flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+              </svg>
+              Choisir une image
+            </span>
+            <input type="file" (change)="onFileSelected($event)" accept="image/*" class="hidden">
+          </label>
+        </div>
+      </div>
+
+      <!-- Nom du produit -->
+      <div>
+        <label class="block text-sm font-semibold mb-2 text-[#645649]">Nom du produit <span class="text-[#8D7A66]">*</span></label>
+        <input [(ngModel)]="formData.nom" type="text" 
+               class="w-full px-4 md:px-5 py-3 md:py-4 bg-[#F7F5F0] border border-[#E2DBD0] rounded-2xl focus:outline-none focus:border-[#8D7A66] focus:ring-2 focus:ring-[#8D7A66]/20 transition-all duration-200 text-[#3A3029]"
+               placeholder="Ex: Makroud au miel">
+      </div>
+
+      <!-- Prix et Stock -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+        <div>
+          <label class="block text-sm font-semibold mb-2 text-[#645649]">Prix (TND) <span class="text-[#8D7A66]">*</span></label>
+          <input [(ngModel)]="formData.prix" type="number" step="0.01"
+                 class="w-full px-4 md:px-5 py-3 md:py-4 bg-[#F7F5F0] border border-[#E2DBD0] rounded-2xl focus:outline-none focus:border-[#8D7A66] focus:ring-2 focus:ring-[#8D7A66]/20 transition-all duration-200 text-[#3A3029]"
+                 placeholder="0.00">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2 text-[#645649]">Stock</label>
+          <input [(ngModel)]="formData.stock" type="number"
+                 class="w-full px-4 md:px-5 py-3 md:py-4 bg-[#F7F5F0] border border-[#E2DBD0] rounded-2xl focus:outline-none focus:border-[#8D7A66] focus:ring-2 focus:ring-[#8D7A66]/20 transition-all duration-200 text-[#3A3029]"
+                 placeholder="0">
+        </div>
+      </div>
+
+      <!-- Catégorie -->
+      <div>
+        <label class="block text-sm font-semibold mb-2 text-[#645649]">Catégorie <span class="text-[#8D7A66]">*</span></label>
+        <select [(ngModel)]="formData.categorie_id"
+                class="w-full px-4 md:px-5 py-3 md:py-4 bg-[#F7F5F0] border border-[#E2DBD0] rounded-2xl focus:outline-none focus:border-[#8D7A66] focus:ring-2 focus:ring-[#8D7A66]/20 transition-all duration-200 text-[#3A3029] cursor-pointer">
+          <option value="">-- Choisir une catégorie --</option>
+          <option *ngFor="let cat of categories" [value]="cat.id">
+            {{ cat.nom }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Description -->
+      <div>
+        <label class="block text-sm font-semibold mb-2 text-[#645649]">Description</label>
+        <textarea [(ngModel)]="formData.description" rows="4"
+                  class="w-full px-4 md:px-5 py-3 md:py-4 bg-[#F7F5F0] border border-[#E2DBD0] rounded-2xl focus:outline-none focus:border-[#8D7A66] focus:ring-2 focus:ring-[#8D7A66]/20 transition-all duration-200 text-[#3A3029] resize-none"
+                  placeholder="Description du produit..."></textarea>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="sticky bottom-0 z-10 p-4 md:p-6 border-t border-[#E2DBD0] bg-[#F7F5F0] flex gap-3 md:gap-4">
+      <button (click)="closeModal()"
+              class="flex-1 py-3 md:py-4 border border-[#CFC6B8] rounded-2xl font-medium text-[#645649] hover:bg-[#EFEBE3] hover:border-[#B8AD9B] transition-all duration-200">
+        Annuler
+      </button>
+      <button (click)="saveProduct()"
+              class="flex-1 py-3 md:py-4 bg-gradient-to-r from-[#8D7A66] to-[#645649] hover:from-[#645649] hover:to-[#4D4138] text-white rounded-2xl font-semibold transition-all duration-200 shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+        <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        {{ selectedProduct ? 'Mettre à jour' : 'Créer' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .transition-all {
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  }
+</style>

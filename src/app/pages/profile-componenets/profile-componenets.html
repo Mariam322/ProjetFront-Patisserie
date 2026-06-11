@@ -1,0 +1,187 @@
+<!-- Page complète avec design moderne -->
+<div class="profile-page">
+  <div class="profile-container">
+    
+    <!-- Loading -->
+    <div *ngIf="isLoading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Chargement de votre profil...</p>
+    </div>
+
+    <!-- Profile Content -->
+    <div *ngIf="!isLoading" class="profile-content">
+      
+      <!-- Header avec carte d'identité -->
+      <div class="profile-header">
+        <div class="header-bg"></div>
+        <div class="profile-avatar-section">
+          <div class="avatar-large">
+            {{ getInitials() }}
+          </div>
+          <h2>{{ profile.first_name || profile.username }} {{ profile.last_name }}</h2>
+          <span class="role-badge">{{ profile.role }}</span>
+        </div>
+      </div>
+
+      <!-- Statistiques rapides -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📅</div>
+          <div class="stat-info">
+            <span class="stat-label">Membre depuis</span>
+            <span class="stat-value">{{ profile.created_at }}</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🕐</div>
+          <div class="stat-info">
+            <span class="stat-label">Dernière connexion</span>
+            <span class="stat-value">{{ profile.updated_at }}</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📧</div>
+          <div class="stat-info">
+            <span class="stat-label">Email</span>
+            <span class="stat-value">{{ profile.email }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions-bar">
+        <button (click)="toggleEdit()" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+          </svg>
+          Modifier mon profil
+        </button>
+        <button (click)="openChangePasswordModal()" class="btn-secondary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+          </svg>
+          Changer mot de passe
+        </button>
+      </div>
+
+      <!-- Informations personnelles -->
+      <div class="info-section">
+        <div class="section-header">
+          <h3>Informations personnelles</h3>
+        </div>
+        
+        <div class="info-grid">
+          <div class="info-row">
+            <div class="info-label">Nom d'utilisateur</div>
+            <div class="info-value">{{ profile.username }}</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Prénom</div>
+            <div class="info-value">{{ profile.first_name || 'Non renseigné' }}</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Nom</div>
+            <div class="info-value">{{ profile.last_name || 'Non renseigné' }}</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Téléphone</div>
+            <div class="info-value">{{ profile.phone || 'Non renseigné' }}</div>
+          </div>
+          <div class="info-row full-width">
+            <div class="info-label">Adresse</div>
+            <div class="info-value">{{ profile.address || 'Non renseignée' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal d'édition -->
+<div *ngIf="isEditing" class="modal-overlay">
+  <div class="modal-container">
+    <div class="modal-header">
+      <h3>✏️ Modifier mon profil</h3>
+      <button class="modal-close" (click)="cancelEdit()">×</button>
+    </div>
+    
+    <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+      <div class="modal-body">
+        
+        <div class="form-field">
+          <label>Nom d'utilisateur *</label>
+          <input type="text" formControlName="username" placeholder="Votre nom d'utilisateur">
+          <div *ngIf="formSubmitted && profileForm.get('username')?.invalid" class="error-msg">
+            Le nom d'utilisateur est requis (minimum 3 caractères)
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label>Prénom</label>
+            <input type="text" formControlName="first_name" placeholder="Votre prénom">
+          </div>
+          <div class="form-field">
+            <label>Nom</label>
+            <input type="text" formControlName="last_name" placeholder="Votre nom">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Téléphone</label>
+          <input type="tel" formControlName="phone" placeholder="+216 XX XXX XXX">
+          <div *ngIf="formSubmitted && profileForm.get('phone')?.invalid" class="error-msg">
+            Format de téléphone invalide
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Adresse</label>
+          <textarea formControlName="address" rows="3" placeholder="Votre adresse complète"></textarea>
+        </div>
+
+      </div>
+      
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" (click)="cancelEdit()">Annuler</button>
+        <button type="submit" class="btn-save" [disabled]="isLoading">
+          {{ isLoading ? 'Enregistrement...' : 'Enregistrer' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Changement mot de passe -->
+<div *ngIf="isChangingPassword" class="modal-overlay">
+  <div class="modal-container small">
+    <div class="modal-header">
+      <h3>🔒 Changer le mot de passe</h3>
+      <button class="modal-close" (click)="closeChangePasswordModal()">×</button>
+    </div>
+    
+    <div class="modal-body">
+      <div class="form-field">
+        <label>Mot de passe actuel</label>
+        <input type="password" [(ngModel)]="passwordData.currentPassword" placeholder="Entrez votre mot de passe actuel">
+      </div>
+      
+      <div class="form-field">
+        <label>Nouveau mot de passe</label>
+        <input type="password" [(ngModel)]="passwordData.newPassword" placeholder="Minimum 6 caractères">
+      </div>
+      
+      <div class="form-field">
+        <label>Confirmer le nouveau mot de passe</label>
+        <input type="password" [(ngModel)]="passwordData.confirmPassword" placeholder="Confirmez votre nouveau mot de passe">
+      </div>
+    </div>
+    
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="closeChangePasswordModal()">Annuler</button>
+      <button class="btn-save" (click)="changePassword()" [disabled]="isLoading">
+        {{ isLoading ? 'Chargement...' : 'Changer' }}
+      </button>
+    </div>
+  </div>
+</div>

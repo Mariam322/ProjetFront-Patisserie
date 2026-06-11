@@ -1,0 +1,8 @@
+<!-- Header et Footer affichés seulement si ce n'est pas une route admin -->
+<app-header *ngIf="showHeaderFooter"></app-header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<app-footer *ngIf="showHeaderFooter"></app-footer>

@@ -1,0 +1,13 @@
+<!-- src/app/shared/components/category-card/category-card.component.html -->
+<a [routerLink]="['/boutique']" [queryParams]="{ category: category.id }"
+   class="group block bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-amber-100">
+  <div class="h-52 bg-amber-100 relative">
+    <img [src]="category.image_url || 'assets/images/default-category.jpg'" 
+         [alt]="category.nom"
+         class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+  </div>
+  <div class="p-6">
+    <h3 class="font-semibold text-2xl text-amber-900">{{ category.nom }}</h3>
+    <p class="text-amber-600 mt-2 text-sm">Découvrir nos créations</p>
+  </div>
+</a>

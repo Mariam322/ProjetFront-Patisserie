@@ -1,0 +1,16 @@
+// Animations supplémentaires
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+// Hover effects
+.group:hover .group-hover\:scale-110 {
+  transform: scale(1.1);
+}
+
+// Bar chart animation
+.bg-gradient-to-t {
+  transition: height 0.5s ease-out;
+}

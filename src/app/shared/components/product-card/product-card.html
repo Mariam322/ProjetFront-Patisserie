@@ -1,0 +1,96 @@
+<!-- src/app/shared/components/product-card/product-card.component.html -->
+
+<div class="product-card" [class.out-of-stock]="product.stock === 0">
+
+  <!-- ── IMAGE ──────────────────────────────────────────────────── -->
+  <div class="card-img-wrap">
+    <img
+      [src]="product.image_url"
+      [alt]="product.nom"
+      class="card-img"
+    />
+
+    <!-- Shine sweep (CSS animation on hover) -->
+    <div class="card-shine"></div>
+
+    <!-- Overlay hover -->
+    <div class="card-overlay">
+      <button
+        (click)="addToCart()"
+        [disabled]="product.stock === 0"
+        class="overlay-btn"
+        [title]="product.stock === 0 ? 'Rupture de stock' : 'Ajouter au panier'"
+      >
+        <!-- Cart icon — clean outline, 1.6px stroke -->
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span>{{ product.stock === 0 ? 'Rupture de stock' : 'Ajouter au panier' }}</span>
+      </button>
+    </div>
+
+    <!-- Badges -->
+    <span *ngIf="product.stock > 0 && product.stock < 10" class="badge badge-low">Stock limité</span>
+    <span *ngIf="product.stock === 0"                      class="badge badge-out">Épuisé</span>
+  </div>
+
+  <!-- ── BODY ───────────────────────────────────────────────────── -->
+  <div class="card-body">
+    <h3 class="card-name">{{ product.nom }}</h3>
+    <p class="card-desc">{{ product.description }}</p>
+
+    <!-- Unité de vente -->
+    <div class="card-unit" *ngIf="product.unite_vente">
+      <span class="unit-badge">
+        <ng-container *ngIf="product.unite_vente === 'kg'">
+          <!-- Scale icon -->
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+            <path d="M5 21h14M12 3v4M8 7h8M6 7l-3 7a4 4 0 0 0 8 0L8 7M18 7l-3 7a4 4 0 0 0 8 0L18 7"/>
+          </svg>
+          GROS
+        </ng-container>
+        <ng-container *ngIf="product.unite_vente !== 'kg'">
+          <!-- Hash / count icon -->
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="9"  x2="20" y2="9"/>
+            <line x1="4" y1="15" x2="20" y2="15"/>
+            <line x1="10" y1="3" x2="8"  y2="21"/>
+            <line x1="16" y1="3" x2="14" y2="21"/>
+          </svg>
+          DÉTAIL
+        </ng-container>
+      </span>
+    </div>
+
+    <!-- ── FOOTER ────────────────────────────────────────────────── -->
+    <div class="card-footer">
+      <div class="card-price">
+        <span class="price-amount">{{ displayPrice | number:'1.2-2' }}</span>
+        <span class="price-currency">TND</span>
+        <span class="price-unit" *ngIf="priceUnit">{{ priceUnit }}</span>
+      </div>
+
+      <!-- Prix original barré (mode gros au kg) -->
+      <div class="original-price"
+           *ngIf="venteType === 'kg' && product.prix_gros && product.prix !== product.prix_gros">
+        <span class="original-amount">{{ product.prix | number:'1.2-2' }} TND / pièce</span>
+      </div>
+
+      <!-- Indicateur stock -->
+      <div class="stock-indicator" *ngIf="product.stock > 0">
+        <span class="stock-dot"></span>
+        <span class="stock-text">
+          {{ product.stock < 10 ? product.stock + ' restants' : 'En stock' }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+</div>

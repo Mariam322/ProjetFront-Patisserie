@@ -1,0 +1,173 @@
+<!-- header.component.html -->
+<header [class.scrolled]="isScrolled" [class.light-theme]="lightTheme" class="site-header">
+  <!-- reste du contenu -->
+  <div class="header-inner">
+
+    <!-- Logo -->
+    <a routerLink="/" class="header-logo" (click)="closeMenus()">
+      Pâtisserie <em>Gharbi</em>
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" (click)="toggleMenu()" aria-label="Menu">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+
+    <!-- Navigation Desktop -->
+    <nav class="header-nav" [class.active]="isMenuOpen">
+      <a routerLink="/"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{exact: true}"
+         class="nav-link"
+         (click)="closeMenus()">
+        Accueil
+      </a>
+
+      <a routerLink="/boutique"
+         routerLinkActive="active"
+         class="nav-link"
+         (click)="closeMenus()">
+        Boutique
+      </a>
+
+      <a (click)="navigateToHomeSection('categories')"
+         class="nav-link cursor-pointer">
+        Catégories
+      </a>
+
+      <a (click)="navigateToHomeSection('notre-histoire')"
+         class="nav-link cursor-pointer">
+        Notre Histoire
+      </a>
+
+      <a (click)="navigateToContact()"
+         class="nav-link cursor-pointer">
+        Contact
+      </a>
+
+      <!-- Mobile Auth Links (uniquement sur mobile) -->
+      <div class="mobile-auth-links" *ngIf="!authService.isLoggedIn()">
+        <a routerLink="/login" class="mobile-login-btn" (click)="closeMenus()">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          Se connecter
+        </a>
+        <a routerLink="/register" class="mobile-register-btn" (click)="closeMenus()">
+          S'inscrire
+        </a>
+      </div>
+
+      <div class="mobile-user-menu" *ngIf="authService.isLoggedIn()">
+        <a routerLink="/profile" class="mobile-profile-link" (click)="closeMenus()">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          Mon profil
+        </a>
+        <a routerLink="/my-orders" class="mobile-orders-link" (click)="closeMenus()">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          Mes commandes
+        </a>
+        <a *ngIf="authService.isAdmin()" routerLink="/admin" class="mobile-admin-link" (click)="closeMenus()">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Administration
+        </a>
+        <button (click)="logout()" class="mobile-logout-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          Déconnexion
+        </button>
+      </div>
+    </nav>
+
+    <!-- Right Actions -->
+    <div class="header-actions">
+      <!-- Panier -->
+      <a routerLink="/panier" class="cart-btn" (click)="closeMenus()">
+        <span *ngIf="cartItemCount$ | async as count" class="cart-badge">
+          {{ count }}
+        </span>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+      </a>
+
+      <!-- Non connecté - Boutons Login/Register (Desktop) -->
+      <div class="user-menu-container" *ngIf="!authService.isLoggedIn()">
+        <a routerLink="/login" class="login-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          <span>Connexion</span>
+        </a>
+        <a routerLink="/register" class="register-btn">
+          Inscription
+        </a>
+      </div>
+
+      <!-- Connecté - Menu Utilisateur (Desktop) -->
+      <div class="user-menu-container" *ngIf="authService.isLoggedIn()">
+        <div class="user-menu-trigger" (click)="toggleUserMenu()">
+          <div class="user-avatar">
+            {{ getInitials() }}
+          </div>
+          <span class="user-name">{{ getDisplayName() }}</span>
+          <svg class="dropdown-arrow" [class.rotated]="isUserMenuOpen" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+        
+        <div class="user-dropdown" [class.show]="isUserMenuOpen">
+          <div class="dropdown-header">
+            <div class="dropdown-avatar">{{ getInitials() }}</div>
+            <div class="dropdown-info">
+              <div class="dropdown-name">{{ getDisplayName() }}</div>
+              <div class="dropdown-email">{{ currentUser?.email }}</div>
+            </div>
+          </div>
+          <div class="dropdown-divider"></div>
+          <a routerLink="/profile" class="dropdown-item" (click)="isUserMenuOpen = false">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            Mon profil
+          </a>
+          <a routerLink="/my-orders" class="dropdown-item" (click)="isUserMenuOpen = false">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            Mes commandes
+          </a>
+          <a *ngIf="authService.isAdmin()" routerLink="/admin" class="dropdown-item" (click)="isUserMenuOpen = false">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Administration
+          </a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item logout" (click)="logout()">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            Déconnexion
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<!-- Overlay pour fermer le dropdown -->
+<div class="dropdown-overlay" *ngIf="isUserMenuOpen" (click)="isUserMenuOpen = false"></div>
